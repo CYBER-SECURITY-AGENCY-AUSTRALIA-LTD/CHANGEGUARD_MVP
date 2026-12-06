@@ -18,18 +18,34 @@ python -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-set -a
-. ./.env
-set +a
-uvicorn main:app --reload
+python main.py
 ```
 
 The application reads `APP_NAME` from the environment, defaulting to
-`ChangeGuard MVP`. The `.env` file is not loaded automatically for local
-Python execution; export it as shown above.
+`ChangeGuard MVP`, and loads `PAYMENT_CHANGE_API_KEY` from `.env` or the
+environment. The example API key is for local development only; set a unique,
+strong key when deploying.
 
 Visit `http://127.0.0.1:8000/health` for the health check and
 `http://127.0.0.1:8000/docs` for the interactive API documentation.
+
+## Check a payment change
+
+```sh
+curl -X POST http://localhost:8000/api/check-payment-change \
+  -H "Content-Type: application/json" \
+  -H "X-API-KEY: test_key_123" \
+  -d '{
+    "old_account": "123456789",
+    "new_account": "987654321",
+    "amount": 10000,
+    "change_method": "email"
+  }'
+```
+
+Different old and new account values return `review_required`; matching
+accounts return `no_change`. This starter endpoint does not approve payments
+or perform external verification.
 
 ## Docker Compose
 
