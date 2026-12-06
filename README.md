@@ -1,11 +1,17 @@
 # ChangeGuard MVP
 
-Starter FastAPI application for the CSA PayTrust M2 payment change verification API.
-Payment verification functionality has not yet been implemented.
+Payment Change Control API — CSA PayTrust Module M2.
 
-## Local setup
+## Quick Start
 
-Requires Python 3.12 or later.
+Clone the repository:
+
+```sh
+git clone https://github.com/Griffindor888/CHANGEGUARD_MVP.git
+cd CHANGEGUARD_MVP
+```
+
+Set up and run the application (requires Python 3.12 or later):
 
 ```sh
 python -m venv .venv
